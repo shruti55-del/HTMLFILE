@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwapCart - Buy & Sell Old Books</title>
+    <style>
+        /* [Your existing CSS here, with additions for the reviews section] */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 150, 255, 0.3);
+            animation: float 8s infinite ease-in-out;
+            filter: blur(2px);
+        }
+
+        .circle1 {
+            width: 180px;
+            height: 180px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .circle2 {
+            width: 250px;
+            height: 250px;
+            bottom: 15%;
+            right: 10%;
+            background: rgba(0, 200, 255, 0.3);
+            animation-delay: 2s;
+        }
+
+        .circle3 {
+            width: 140px;
+            height: 140px;
+            bottom: 40%;
+            left: 20%;
+            background: rgba(0, 100, 255, 0.3);
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-40px); }
+            100% { transform: translateY(0px); }
+        }
+
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #0072ff;
+        }
+
+        .search {
+            width: 40%;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #aaa;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            color: #fff;
+            background: #0072ff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: #28a745; /* Green for Chat */
+        }
+
+        .hero {
+            width: 100%;
+            padding: 80px 40px;
+            text-align: center;
+            color: #003d70;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .categories {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .categories h2 {
+            margin-bottom: 20px;
+            color: #0072ff;
+        }
+
+        .cat-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .cat-item {
+            width: calc(23% - 20px);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 18px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .cat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 150, 255, 0.2);
+        }
+
+        .products {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .products h2 {
+            margin-bottom: 20px;
+            color: #0072ff;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product {
+            width: calc(23% - 20px);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        .upload-section {
+            width: 60%;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .upload-section input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #aaa;
+        }
+
+        /* New Reviews Section Styles */
+        .reviews {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .reviews h2 {
+            margin-bottom: 20px;
+            color: #0072ff;
+            text-align: center;
+        }
+
+        .review-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .review-card {
+            width: calc(23% - 20px);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 150, 255, 0.1);
+        }
+
+        .review-stars {
+            color: #ffd700; /* Gold for stars */
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .review-name {
+            font-weight: bold;
+            color: #0072ff;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-box {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+        }
+
+        .popup-box input, .popup-box textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #aaa;
+        }
+
+        .chat-messages {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+        }
+
+        .close {
+            background: red;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            width: 100%;
+            border: none;
+            margin-top: 5px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .cat-item, .product, .review-card {
+                width: calc(48% - 10px);
+            }
+            .product-buttons {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 35px;
+            }
+            .upload-section {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cat-item, .product, .review-card {
+                width: 100%;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .search {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- FLOATING BACKGROUND SHAPES -->
+    <div class="floating-bg">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+        <div class="circle circle3"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">SwapCart</div>
+        <div class="search">
+            <input type="text" placeholder="Search books or products..." id="searchInput">
+            <button class="btn" onclick="performSearch()">Search</button>
+        </div>
+        <button class="btn" onclick="openLogin()">Login</button>
+        <button class="btn" onclick="openSignup()">Signup</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Buy & Sell Old Books & Products</h1>
+        <p>India’s Most Trusted Re-Selling Platform</p>
+    </section>
+
+    <!-- CATEGORIES -->
+    <div class="categories">
+        <h2>Categories</h2>
+        <div class="cat-box">
+            <div class="cat-item" onclick="filterCategory('Old Books')">Old Books</div>
+            <div class="cat-item" onclick="filterCategory('Electronics')">Electronics</div>
+            <div class="cat-item" onclick="filterCategory('Mobiles')">Mobiles</div>
+            <div class="cat-item" onclick="filterCategory('Hostel Items')">Hostel Items</div>
+            <div class="cat-item" onclick="filterCategory('Fashion')">Fashion</div>
+            <div class="cat-item" onclick="filterCategory('Bicycles')">Bicycles</div>
+            <div class="cat-item" onclick="filterCategory('Lab Coats')">Lab Coats</div>
+            <div class="cat-item" onclick="filterCategory('Accessories')">Accessories</div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products">
+        <h2>Available Products</h2>
+        <div class="product-grid" id="productGrid">
+            <div class="product" data-category="Old Books">
+                <img src="ISC001_Front_Side_copy.webp" alt="Physics Book">
+                <h3>Physics Book</h3>
+                <p>₹150</p>
+                <div class="product-buttons">
+                    <button class="btn" onclick="buyProduct('Physics Book')">Buy</button>
+                    <button class="btn btn-secondary" onclick="openChat('Physics Book')">Chat with Seller</button>
+                </div>
+            </div>
+            <div class="product" data-category="Electronics">
+                <img src="Portronics_Muff_M3_best_headphones_under_5000.webp" alt="Headphones">
+                <h3>Headphones</h3>
+                <p>₹450</p>
+                <div class="product-buttons">
+                    <button class="btn" onclick="buyProduct('Headphones')">Buy</button>
+                    <button class="btn btn-secondary" onclick="openChat('Headphones')">Chat with Seller</button>
+                </div>
+            </div>
+            <div class="product" data-category="Mobiles">
+                <img src="af.jpg" alt="Old Mobile">
+                <h3>Old Mobile</h3>
+                <p>₹2000</p>
+                <div class="product-buttons">
+                    <button class="btn" onclick="buyProduct('Old Mobile')">Buy</button>
+                    <button class="btn btn-secondary" onclick="openChat('Old Mobile')">Chat with Seller</button>
+                </div>
+            </div>
+            <div class="product" data-category="Fashion">
+                <img src="41RuMHMWaaL._SR290,290_AC_.jpg">
+                <h3>College Bag</h3>
+                <p>₹300</p>
+                <div class="product-buttons">
+                    <button class="btn" onclick="buyProduct('College Bag')">Buy</button>
+                    <button class="btn btn-secondary" onclick="openChat('College Bag')">Chat with Seller</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="upload-section">
+        <h2>Upload Your Product</h2>
+        <form id="uploadForm" onsubmit="handleUpload(event)">
+            <input type="text" placeholder="Product Name" id="productName" required>
+            <input type="number" placeholder="Price" id="productPrice" required min="1">
+            <input type="file" id="productImage" accept="image/*" required>
+            <button class="btn" style="width:100%;" type="submit">Upload</button>
+        </form>
+        <p id="uploadMessage" style="color: green; display: none;">Product uploaded successfully!</p>
+    </div>
+
+    <!-- REVIEWS SECTION -->
+    <div class="reviews">
+        <h2>What Our Users Say</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="review-stars" data-rating="5">★★★★★</div>
+                <div class="review-name">Rahul Sharma</div>
+                <div class="review-text">"Great platform for selling old books! Quick and easy process."</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars" data-rating="4">★★★★☆</div>
+                <div class="review-name">Priya Patel</div>
+                <div class="review-text">"Found amazing deals on electronics. Highly recommend!"</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars" data-rating="5">★★★★★</div>
+                <div class="review-name">Amit Kumar</div>
+                <div class="review-text">"Chat feature is super helpful for negotiating prices."</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars" data-rating="4">★★★★☆</div>
+                <div class="review-name">Sneha Gupta</div>
+                <div class="review-text">"Love the variety of categories. Bought a great college bag!"</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN POPUP -->
+    <div class="popup" id="loginPopup" role="dialog" aria-labelledby="loginTitle" aria-hidden="true">
+        <div class="popup-box">
+            <h3 id="loginTitle">Login</h3>
+            <form onsubmit="handleLogin(event)">
+                <input type="email" placeholder="Email" id="loginEmail" required>
+                <input type="password" placeholder="Password" id="loginPassword" required>
+                <button class="btn" style="width:100%;" type="submit">Login</button>
+            </form>
+            <button class="close" onclick="closeLogin()">Close</button>
+        </div>
+    </div>
+
+    <!-- SIGNUP POPUP -->
+    <div class="popup" id="signupPopup" role="dialog" aria-labelledby="signupTitle" aria-hidden="true">
+        <div class="popup-box">
+            <h3 id="signupTitle">Create Account</h3>
+            <form onsubmit="handleSignup(event)">
+                <input type="text" placeholder="Full Name" id="signupName"
